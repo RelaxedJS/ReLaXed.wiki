@@ -1,7 +1,3 @@
-# ReLaXed features
-
-ReLaXed implements a few additional features to make documents editing easier.
-
 ## Starting ReLaXed
 Simply use
 ```
