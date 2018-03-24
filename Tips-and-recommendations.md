@@ -1,5 +1,3 @@
-# ReLaXed usage tips and recommendations 
-
 ## Recommended file organization
 
 A typical ReLaXed project may look as follows:
