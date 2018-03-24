@@ -1,5 +1,3 @@
-# Troubleshooting
-
 Is ReLaXed failing you ? Very sorry. After all it's very young software. If none of the below works for you, please open an issue on Github.
 
 ## The install worked, but launching ReLaXed failed
