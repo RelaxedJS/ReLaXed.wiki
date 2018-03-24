@@ -1,5 +1,3 @@
-# How ReLaXed compares with other solutions
-
 Below are some more thorough reviews of what you may win, or lose, using ReLaXed instead of another solution. This section is open to contributions.
 
 ## Markdown
