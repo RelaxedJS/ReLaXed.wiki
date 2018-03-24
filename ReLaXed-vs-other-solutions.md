@@ -1,20 +1,5 @@
 # How ReLaXed compares with other solutions
 
-## Why yet another PDF document editor ?
-
-Many of us prefer mark-up languages (Markdown, LaTeX, etc.) to interfaced document editors like Ms Office or Google Docs. This is because mark-up languages make it easier to quickly write documents with consistent style.
-
-However, Markdown is limited to the title/sections/paragraphs structure, and LaTeX has obscure syntax and errors that also make it difficult to go off the beaten tracks.
-
-On the other hand, web technologies have never looked so good.
-
-- Plenty of CSS frameworks will make sure your documents will look clean and modern.
-- Javascript frameworks can plot schemas, highlight code, or render maths equations the same way LaTeX does.
-- Millions of people are now fluent in these technologies, and growing.
-- Shorthand languages like Pug and SCSS are finally making it fun to write HTML and CSS.
-
-ReLaXed is an attempt at finding the most comfortable way to leverage this for desktop PDF creation.
-
 Below are some more thorough reviews of what you may win, or lose, using ReLaXed instead of another solution. This section is open to contributions.
 
 ## Markdown
