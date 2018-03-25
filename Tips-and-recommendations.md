@@ -44,7 +44,11 @@ We next describe a setup with the Atom editor. Similar descriptions for other mo
 
 ### Ideal setup for the Atom editor
 
-[Atom]() provides a fully integrated development environment for ReLaXed projects, gathering in the same interface the syntax-highlighted source files of the project, a terminal running ReLaXed, a PDF previewer, project management, and a HTML previewer which can be useful to debug your CSS code. However, these features require to install the Atom plug-ins listed below.
+[Atom](https://atom.io/) provides a fully integrated development environment for ReLaXed projects, gathering in the same interface the syntax-highlighted source files of the project, a terminal running ReLaXed, a PDF previewer, project management, and a HTML previewer which can be useful to debug your CSS code.
+
+<p align='center'><img src="https://i.imgur.com/4N4fSYY.gif" title="source: imgur.com" /></p>
+
+However, these features require to install the Atom plug-ins listed below.
 
 **Project Management:**  [``project-manager``](https://atom.io/packages/project-manager) enables to save directories as project, making it easy to switch between different documents in progress.
 
