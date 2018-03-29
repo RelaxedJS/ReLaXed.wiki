@@ -1,9 +1,12 @@
 ## Starting ReLaXed
-Simply use
+
+Simply use type in a terminal ``relaxed my_doc.pug`` for a Pug file or ``relaxed my_doc.html`` for an HTML document. The output will then be written to ``my_doc.pdf``. To change the output destination to for instance ``output.pdf``, start ReLaXed with
+
 ```
-relaxed my_document.pug
+relaxed my_doc.pug output.pdf
 ```
-There is no additional option at the moment
+
+## Special renderings
 
 ## Special page formating
 
@@ -25,5 +28,3 @@ template.pageFooter
   p I appear at the bottom of the page
 
 ```
-
-## Special renderings
