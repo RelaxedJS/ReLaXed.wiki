@@ -13,6 +13,37 @@ relaxed my_doc.pug path/to/output.pdf
 
 ## Special renderings
 
+### Markdown
+
+ReLaXed bundles ``markdown-it`` so you can include markdown text in your Pug documents as follows:
+
+```pug
+p
+  :markdown-it
+    This is a markdown paragraph.
+    This is a [link](https://en.wikipedia.org)
+
+    - This is a markdown bullet point.
+```
+
+You can also write markdown in a separate file and include it in your Pug document as follows:
+
+```pug
+include:markdown-it my_source.md
+```
+
+### Maths
+
+ReLaXed bundles MathJax, which will automatically convert any LaTeX formula on your page flanked by ``$$``, such as:
+
+```
+$$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$
+```
+
+### Mermaid flowcharts
+
+### Vegalite plots
+
 ## Special page formating
 
 ### Page width and Height
@@ -25,11 +56,9 @@ ReLaXed lets you define page headers and footers as follows:
 h1 My document
 p some paragraph
 
-
 template.pageHeader
   p I appear at the top of the page
 
 template.pageFooter
   p I appear at the bottom of the page
-
 ```
