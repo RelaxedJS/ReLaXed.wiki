@@ -1,9 +1,14 @@
 ## Starting ReLaXed
 
-Simply use type in a terminal ``relaxed my_doc.pug`` for a Pug file or ``relaxed my_doc.html`` for an HTML document. The output will then be written to ``my_doc.pdf``. To change the output destination to for instance ``output.pdf``, start ReLaXed with
+Simply type in a terminal:
 
 ```
-relaxed my_doc.pug output.pdf
+relaxed my_doc.pug # to write the document using Pug, or
+relaxed my_doc.html # to write the document using HTML
+```
+The output will then be written to ``my_doc.pdf``. You can also provide a custom output path:
+```
+relaxed my_doc.pug path/to/output.pdf
 ```
 
 ## Special renderings
