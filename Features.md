@@ -32,13 +32,15 @@ You can also write markdown in a separate file and include it in your Pug docume
 include:markdown-it my_source.md
 ```
 
-### Maths
+### Equations
 
 ReLaXed bundles MathJax, which will automatically convert any LaTeX formula on your page flanked by ``$$``, such as:
 
 ```
 $$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$
 ```
+
+It is also possible to write inline equations (e.g. inside a title or a paragraph) delimited by ``\\(  \\)``. For instance ``We have \\( a \ne 0 \\)`` translates into a nicely formatted "We have *a = 0*"
 
 ### Mermaid flowcharts
 
