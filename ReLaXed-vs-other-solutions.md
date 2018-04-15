@@ -32,3 +32,20 @@ What is better in ReLaXed:
 - It is much easier to define new layouts Pug and SCSS
 - Get styles and assets directly from the web
 - Possibly faster (needs data)
+
+## Pure-Chrome PDF generation 
+
+ReLaXed is built on top of Headless Chrome, which already allows for the generation of PDFs from HTML in a single terminal command:
+```
+google-chrome --headless --print-to-pdf=out.pdf file.html
+```
+Here are some advantages of ReLaXed over this approach:
+
+- Out of the box support for Pug/SCSS, which are more fun to edit in than HTML/CSS.
+- Out of the box support for Markdown, LaTeX equations, and some plot generation.
+- Automatic re-generation of the PDF file when the sources are modified.
+- Running a terminal command implies that at every generation, Chrome gets rebooted and internet files are fetched again. Relaxed solves this by running a persistent instance of Headless Chrome in the background.
+- Nicer error messages.
+- ReLaXed eases the subtleties of page sizing, page header, footer, etc. by allowing you to define these from inside your Pug/SCSS documents.
+- ReLaXed is distributed via NPM and installs its own Chrome (actually Chromium) version, making the results reproducible accross systems.
+
