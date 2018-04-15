@@ -44,7 +44,7 @@ It is also possible to write inline equations (e.g. inside a title or a paragrap
 
 ### Mermaid flowcharts
 
-[Mermaid](https://mermaidjs.github.io/) allows the generation of flowcharts. In the directory of your project create a file with a ``.mermaid`` extension, e.g. ``my_flowchart.mermaid``, with the following extension
+[Mermaid](https://mermaidjs.github.io/) allows the generation of flowcharts. In the directory of your project create a file with a ``.mermaid`` extension, e.g. ``my_flowchart.mermaid``, with the following content
 
 ```
 graph LR
@@ -56,24 +56,78 @@ graph LR
 
 Everytime the file ``my_flowchart.mermaid`` is modified, the file ``my_flowchart.svg`` is re-rendered (which, in turn, triggers the re-rendering of the full PDF document that this chart is part of).
 
-### Vegalite plots
 
-[Vegalite](https://vega.github.io/vega-lite/) allows the generation of flowcharts. In the directory of your project create a file with a ``.mermaid`` extension, e.g. ``my_flowchart.mermaid``, with the following extension
-
-```
-graph LR
-  Anna --> Bob
-  Bob --> Camelia
-  Anna --> Camelia
-  Bob -->|by phone| David 
-```
-
-Everytime the file ``my_flowchart.mermaid`` is modified, the file ``my_flowchart.svg`` is re-rendered (which, in turn, triggers the re-rendering of the full PDF document that this chart is part of).
+[Example of flowchart definition with ReLaXed and Mermaid](https://github.com/RelaxedJS/ReLaXed-examples/blob/master/examples/report/diagrams/diagram.mermaid)
 
 ### Flowchart.js plots
 
+[Flowchart](https://flowchart.js.org/) is another library that generates less generic but more elegantly straight the generation of flowcharts. In the directory of your project create a file with a ``.flowchart`` extension, e.g. ``my_process.flowchart``, with the following extension
+```
+st=>start: Start:>http://www.google.com[blank]
+e=>end: End:>http://www.google.com
+op1=>operation: My Operation
+op2=>operation: Stuff
+sub1=>subroutine: My Subroutine
+cond=>condition: Yes or No?:>http://www.google.com
+c2=>condition: Good idea
+io=>inputoutput: catch something...
+
+st->op1(right)->cond
+cond(yes, right)->c2
+cond(no)->sub1(left)->op1
+c2(yes)->io->e
+c2(no)->op2->e
+```
+
+Optionally, this file can be accompanied by a configuration file ``my_process.flowchart.json`` containing some rendering parameters (as allowed by the Flowchart.js library):
+
+```
+{
+  "font-size": 12,
+  "line-length": 30,
+  "arrow-end": "classic-wide-long",
+  "font-family": "Oswald",
+  "text-margin": 5,
+}
+```
+
+If all your flowcharts have the same default configuration, you can also place a default file named ``flowchart.default.json`` in the same folder as your flowchart definitions.
+
+[Example of flowchart definition with ReLaXed and Flowchart.js]().
+
+### Vegalite plots
+
+[Vegalite](https://vega.github.io/vega-lite/) allows the generation of plots. In the directory of your project create a file with a ``.vegalite`` extension, e.g. ``my_plot.vegalite``, with the following content:
+
+```
+
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v2.0.json",
+  "data": {
+    "values": [
+      {"a": "A","b": 28}, {"a": "B","b": 55}, {"a": "C","b": 43},
+      {"a": "D","b": 91}, {"a": "E","b": 81}, {"a": "F","b": 53},
+      {"a": "G","b": 19}, {"a": "H","b": 87}, {"a": "I","b": 52},
+      {"a": "J","b": 19}, {"a": "K","b": 87}, {"a": "L","b": 52},
+      {"a": "M","b": 19}, {"a": "N","b": 87}, {"a": "O","b": 52}
+    ]
+   },
+  "mark": "bar",
+  "encoding": {
+    "x": {"field": "a", "type": "ordinal"},
+    "y": {"field": "b", "type": "quantitative"},
+    "color": {"value": "#b4588c"}
+  }
+}
+```
+
+Everytime the file ``my_plot.vegalite`` is modified, the file ``my_plot.svg`` is re-rendered (which, in turn, triggers the re-rendering of the full PDF document that this chart is part of).
+
+[Example of plot definition with ReLaXed and Vegalite](https://github.com/RelaxedJS/ReLaXed-examples/blob/master/examples/report/diagrams/plot.vegalite.json)
 
 ### Charts.js plots
+
+(coming soon)
 
 ## Special page formating
 
