@@ -81,7 +81,7 @@ c2(no)->op2->e
 
 Optionally, this file can be accompanied by a configuration file ``my_process.flowchart.json`` containing some rendering parameters (as allowed by the Flowchart.js library):
 
-```
+```javascript
 {
   "font-size": 12,
   "line-length": 30,
@@ -99,8 +99,7 @@ If all your flowcharts have the same default configuration, you can also place a
 
 [Vegalite](https://vega.github.io/vega-lite/) allows the generation of plots. In the directory of your project create a file with a ``.vegalite`` extension, e.g. ``my_plot.vegalite``, with the following content:
 
-```
-
+```javascript
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v2.0.json",
   "data": {
