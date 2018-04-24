@@ -42,6 +42,19 @@ $$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$
 
 It is also possible to write inline equations (e.g. inside a title or a paragraph) delimited by ``\\(  \\)``. For instance ``We have \\( a \ne 0 \\)`` translates into a nicely formatted "We have *a ≠ 0*"
 
+### CSV Table
+
+Place a CSV file ``mydata.table.csv`` in your project directory, with the extension either ``.table.csv`` (for tables with no header) or ``htable.csv`` (with header). Every time this file will be changed, ReLaXed will translate it into ``mydata.pug``, which contains the Pug code for the inner of a HTML table (i.e. tags ``thead``, ``tbody``, ``tr``, ``th``, but not the encompassing ``table`` tag).
+
+You can then modify ``mydata.pug`` but keep in mind that it will be overwritten every time ``mydata.table.csv`` is modified. To insert the table data in your document, use ``import``:
+
+```pug
+table
+  import mydata.pug
+```
+
+In the code above, you can add some classes to the ``table`` tag to style your table.
+
 ### Mermaid flowcharts
 
 [Mermaid](https://mermaidjs.github.io/) allows the generation of flowcharts. In the directory of your project create a file with a ``.mermaid`` extension, e.g. ``my_flowchart.mermaid``, with the following content
