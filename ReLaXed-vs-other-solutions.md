@@ -49,3 +49,20 @@ Here are some advantages of ReLaXed over this approach:
 - ReLaXed eases the subtleties of page sizing, page header, footer, etc. by allowing you to define these from inside your Pug/SCSS documents.
 - ReLaXed is distributed via NPM and installs its own Chrome (actually Chromium) version, making the results reproducible accross systems.
 
+## Web slideshow systems
+
+Web slideshow systems such as [Reveal.js](https://revealjs.com), [Remark.js](https://remarkjs.com), or (shameless plug) [Eagle.js](https://zulko.github.io/eaglejs-demo/#/), allow you to produce web-hosted slideshows. These may be the future of presentations, but PDF slideshows still win in some aspects.
+
+Advantages of web slideshows:
+
+- Can be web hosted / integrates better in websites
+- Can be made responsive to adapt to different screen size
+- Interactive and feature-rich (speaker notes, etc.)
+- Generally come with nice default styles
+
+Advantages of PDF slideshows:
+
+- Look exactly the same on any system
+- Embed all fonts and images necessary, no need for an internet connection
+- Easily shareable and via email.
+- Some conferences and other talking events only accept PDF for presentations
