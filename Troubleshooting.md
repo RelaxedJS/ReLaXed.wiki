@@ -21,3 +21,13 @@ If the failure is linked to un-found dependencies for chromium, have a look at [
 sudo apt-get install chromium-browser
 ```
 
+
+### Known issue on ArchLinux
+
+If ReLaXed fails on archLinux with an error saying ``No usable sandbox!`` and ``Received signal 6``, try this command to run unprivileged containers:
+
+```
+sudo sysctl kernel.unprivileged_userns_clone=1
+```
+
+If ReLaXed works after this command, you can make the fix permanent as explained [here](https://wiki.archlinux.org/index.php/Linux_Containers#Enable_support_to_run_unprivileged_containers_.28optional.29).
