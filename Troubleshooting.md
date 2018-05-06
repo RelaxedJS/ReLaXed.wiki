@@ -13,7 +13,13 @@ sudo npm link --unsafe-perm=true
 This will provides your system with the relaxed command.
 
 
-## The installation worked, but launching ReLaXed failed
+## The installation worked, but launching ReLaXed fails
+
+### Failure to find module perf_hooks
+
+If you see the error ``Cannot find module 'perf_hooks'``, it means that you need a more recent version of Node.js, which bundles this module. [Upgrade Node.js](https://davidwalsh.name/upgrade-nodejs) and try again.
+
+### Failure unfound system dependencies
 
 If the failure is linked to un-found dependencies for chromium, have a look at [this page](https://github.com/GoogleChrome/puppeteer/blob/master/docs/troubleshooting.md). These can also be solved  by installing Chromium on your system (~500Mb), if you are on Debian/Ubuntu:
 
