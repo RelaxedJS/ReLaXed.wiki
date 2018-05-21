@@ -11,6 +11,24 @@ The output will then be written to ``my_doc.pdf``. You can also provide a custom
 relaxed my_doc.pug path/to/output.pdf
 ```
 
+To simply build the document once (instead of having ReLaXed react to file changes), use the following command:
+
+```
+relaxed mydocument.pug --build-once
+```
+
+To have ReLaXed also react to changes in other
+
+``` 
+relaxed mydocument.pug --watch path1 path2
+```
+
+You can also choose where the temporary HTML file (ending with ``.htm``) will be rendered:
+
+```
+relaxed mydocument.pug --temp /tmp/temp.html
+```
+
 ## Special renderings
 
 ### Markdown
