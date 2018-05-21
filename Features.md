@@ -52,13 +52,21 @@ include:markdown-it my_source.md
 
 ### Equations
 
-ReLaXed bundles MathJax, which will automatically convert any LaTeX formula on your page flanked by ``$$``, such as:
+ReLaXed bundles MathJax. To activate it, place the following line at the top of your master document:
+
+```
+// -relaxed-mathjax-everywhere
+```
+
+It will automatically convert any LaTeX formula on your page flanked by ``$$``, such as:
 
 ```
 $$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$
 ```
 
 It is also possible to write inline equations (e.g. inside a title or a paragraph) delimited by ``\\(  \\)``. For instance ``We have \\( a \ne 0 \\)`` translates into a nicely formatted "We have *a ≠ 0*"
+
+Note that MathJax can significantly increase rendering times for large documents.
 
 ### CSV Table
 
