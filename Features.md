@@ -181,15 +181,20 @@ $page_height: 7in;
 
 ### Page Footer and Header
 
+**Warning:** This gives the syntax for version >0.1.4.
+
 ReLaXed lets you define page headers and footers as follows:
 
 ```pug
 h1 My document
 p some paragraph
 
-template.pageHeader
+template#page-header
   p I appear at the top of the page
 
-template.pageFooter
+template#page-footer
   p I appear at the bottom of the page
 ```
+
+For faster rendering, keep these templates at the very end of your document.
+
