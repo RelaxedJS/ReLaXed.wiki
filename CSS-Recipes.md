@@ -1,5 +1,3 @@
-# CSS Recipes
-
 ### Page breaks
 
 To break a page anywhere, use a div with ``page-break-before:always``:
