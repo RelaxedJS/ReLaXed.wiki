@@ -2,7 +2,7 @@
 
 To break a page anywhere, use a div with ``page-break-before:always``:
 
-```
+```pug
 p Some paragraph
 
 div(style="page-break-before:always")
