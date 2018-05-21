@@ -1,3 +1,5 @@
+** relaxed v0.1.4 **
+
 ## Starting ReLaXed
 
 Simply type in a terminal:
