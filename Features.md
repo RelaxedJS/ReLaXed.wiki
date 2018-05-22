@@ -19,7 +19,7 @@ To simply build the document once (instead of having ReLaXed react to file chang
 relaxed mydocument.pug --build-once
 ```
 
-To have ReLaXed also react to changes in other
+To have ReLaXed also react to changes in other folders:
 
 ``` 
 relaxed mydocument.pug --watch path1 path2
