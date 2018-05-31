@@ -12,9 +12,7 @@ p Some other paragraph
 
 ### Numbered headings
 
-If you want your headings automatically numbered by CSS, you can use the approach described in this [Phil Archer blog post](https://philarcher.org/diary/2013/headingnumbers/). The following example numbers headings 2 and 3, but doesn't number `h1` tags or anything with the class `.nocount`. 
-
-In your styles.scss, 
+In the following example (from [this blog post](https://philarcher.org/diary/2013/headingnumbers/)), ``h2`` and ``h3`` headers will be automatically numbered (1, 1.1, 1.2, etc.), unless they have the class ``.no-count``.
 
 ```css
 body {counter-reset: h2}
@@ -30,7 +28,7 @@ h3:before {
   content: counter(h2) "." counter(h3) ". "
 }
 
-h2.nocount:before, h3.nocount:before {
+h2.no-count:before, h3.no-count:before {
   content: "";
   counter-increment: none;
 }
