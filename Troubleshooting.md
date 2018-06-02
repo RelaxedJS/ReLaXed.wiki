@@ -19,7 +19,7 @@ This will provides your system with the relaxed command.
 
 If you see the error ``Cannot find module 'perf_hooks'``, it means that you need a more recent version of Node.js, which bundles this module. [Upgrade Node.js](https://davidwalsh.name/upgrade-nodejs) and try again.
 
-### ``async function main: Unexpected token function``
+### async function gives "unexpected token"
 
 If you see the code below, it means your node version is too old. [Upgrade Node.js](https://davidwalsh.name/upgrade-nodejs) and try again.
 ```
