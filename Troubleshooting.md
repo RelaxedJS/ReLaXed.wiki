@@ -19,6 +19,14 @@ This will provides your system with the relaxed command.
 
 If you see the error ``Cannot find module 'perf_hooks'``, it means that you need a more recent version of Node.js, which bundles this module. [Upgrade Node.js](https://davidwalsh.name/upgrade-nodejs) and try again.
 
+### ``async function main: Unexpected token function``
+
+If you see the code below, it means your node version is too old. [Upgrade Node.js](https://davidwalsh.name/upgrade-nodejs) and try again.
+```
+async function main () {
+      ^^^^^^^^
+SyntaxError: Unexpected token function
+```
 ### Failure unfound system dependencies
 
 If the failure is linked to un-found dependencies for chromium, have a look at [this page](https://github.com/GoogleChrome/puppeteer/blob/master/docs/troubleshooting.md). These can also be solved  by installing Chromium on your system (~500Mb), if you are on Debian/Ubuntu:
