@@ -122,7 +122,7 @@ If you need inspiration, have a look at:
 
 ## Hooks
 
-This section describes in detail all the different categories of hooks.
+This section describes in detail all the different categories of hooks. For a summary of all hooks, see the schema at the end of this section.
 
 A plugin can omit any category of hooks, for instance a plugin providing only some pug headers will look like this:
 
@@ -168,17 +168,83 @@ ___
 
 ### pugHeaders 
 
+Pug headers are strings of Pug code that will be added at the top of your master document's Pug before rendering to HTML. These are useful to define variables or Pug mixins (which can be seen as "macros". "commands" in LaTeX).
+
+A typical plugin providing headers could look like this (we assume there is a ``my_mixins.pug`` document in the plugin's directory):
+
+```
+const fs = require('fs')
+const path = require('path')
+
+exports.constructor = async function (params) {
+  return {
+    pugHeaders: [
+      "- var myParameter = 834",
+      fs.readFileSync(path.join(__dirname, 'my_mixins.pug'), 'utf8')
+    ]
+  }
+}
+```
+
 ___
 
 ### pugFilters
+
+A list of text-transforming functions that will be available in Pug as filters (see [here](https://pugjs.org/language/filters.html) for more infos on Pug filters).
+
+For instance if the plugin provide these filters
+
+```javascript
+pugFilters: {
+      uppercase: function (text, options) { return text.toUpperCase }
+      "add-suffix": function (text, options) { return text + options.suffix }
+}
+```
+
+Then your Pug code can look like this:
+
+```pug
+p I am a normal paragraph
+
+p:uppercase
+    I will be an upper-case paragraph
+
+p
+  :add-suffix(suffix=" I will be added at the end")
+    I am some text and a suffix will be added to me.
+```
+
+Two important remarks:
+- These functions **cannot be asynchronous**.
+- The options (like ``suffix`` above) **must be constants**, you cannot write ``:add-suffix(suffix=someVariable)``. If you need non-constant options, use a Pug mixin instead of a filter.
 
 ___
 
 ### htmlHead
 
+HTML elements to be added to the ``head`` section of the HTML page that will be rendered. This can be useful to add metadata, styles, javascript scripts to the page. for instance
+
+```
+htmlHead: [
+  '<link rel="stylesheet" href="https://cdn.jsdelivr.net/katex.min.css"/>',
+  '<script src="./myscript.js"/>',
+]
+``` 
+
 ___
 
 #### htmlModifiers
+
+Functions (synchronous or asynchronous) which will modify the final HTML, just before it is sent to Chromium:
+they will be executed in the order given.
+
+```javascript
+htmlModifiers: [
+    function (html) { ... return modifiedHtml},
+    async function (html) = {... return modifiedHtml},
+    ...
+]
+```
 
 ___
 
