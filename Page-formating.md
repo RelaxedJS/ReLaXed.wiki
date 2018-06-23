@@ -6,7 +6,7 @@ In Chromium, which is used by ReLaXed to print the PDF, there is a different bet
 
 The paper size can be indicated to ReLaXed from the (S)CSS code via the ``-relaxed-page-width`` and ``-relaxed-page-height`` parameters. When your paper size and page size are equal (which would normally be the case), your page definition will look like this: 
 
-```scss
+```css
 $page_width: 4in;
 $page_height: 7in;
 
