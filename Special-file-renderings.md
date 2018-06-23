@@ -1,35 +1,4 @@
-**relaxed v0.1.4**
-
-## Starting ReLaXed
-
-Simply type in a terminal:
-
-```
-relaxed my_doc.pug   # to write the document using Pug, or
-relaxed my_doc.html  # to write the document using HTML
-```
-The output will then be written to ``my_doc.pdf``. You can also provide a custom output path:
-```
-relaxed my_doc.pug path/to/output.pdf
-```
-
-To simply build the document once (instead of having ReLaXed react to file changes), use the following command:
-
-```
-relaxed mydocument.pug --build-once
-```
-
-To have ReLaXed also react to changes in other folders:
-
-``` 
-relaxed mydocument.pug --watch path1 path2
-```
-
-You can also choose where the temporary HTML file (ending with ``.htm``) will be rendered:
-
-```
-relaxed mydocument.pug --temp /tmp/temp.html
-```
+**relaxed v0.1.8**
 
 ## Special renderings
 
@@ -54,13 +23,14 @@ include:markdown-it my_source.md
 
 ### Equations
 
-ReLaXed bundles MathJax. To activate it, place the following line at the top of your master document:
+This requires to activate the ``mathjax`` module, i.e. to have ``config.yaml`` file at your project root with content:
 
 ```
-// -relaxed-mathjax-everywhere
+plugins:
+  - mathjax
 ```
 
-It will automatically convert any LaTeX formula on your page flanked by ``$$``, such as:
+This will automatically convert into a nice-looking equation any LaTeX formula on your page flanked by ``$$``, such as:
 
 ```
 $$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$
@@ -70,7 +40,7 @@ It is also possible to write inline equations (e.g. inside a title or a paragrap
 
 Note that MathJax can significantly increase rendering times for large documents.
 
-### CSV Table
+### CSV tables
 
 Place a CSV file ``mydata.table.csv`` in your project directory, with the extension either ``.table.csv`` (for tables with no header) or ``htable.csv`` (with header). Every time this file will be changed, ReLaXed will translate it into ``mydata.pug``, which contains the Pug code for the inner of a HTML table (i.e. tags ``thead``, ``tbody``, ``tr``, ``th``, but not the encompassing ``table`` tag).
 
@@ -167,44 +137,27 @@ Everytime the file ``my_plot.vegalite`` is modified, the file ``my_plot.svg`` is
 
 ### Charts.js plots
 
-(coming soon)
+Create a file called e.g. ``doughnut.chart.js`` with the following [Chart.js](https://www.chartjs.org/) definition content:
 
-## Special page formating
-
-### Page width and Height
-
-In Chromium, which is used by ReLaXed to print the PDF, there is a different between the page size, specified by the CSS ``@page {}`` directive, which defines the size of the printed page, and the "paper size" which is specified during the javascript call to print the page, and refers to the size of the paper on which the page is printed.
-
-The paper size can be indicated to ReLaXed from the (S)CSS code via the ``-relaxed-page-width`` and ``-relaxed-page-height`` parameters. When your paper size and page size are equal (which would normally be the case), your page definition will look like this: 
-
-```scss
-$page_width: 4in;
-$page_height: 7in;
-
-@page {
-  size: $page_width $page_height;
-  -relaxed-page-width: $page_width;
-  -relaxed-page-height: $page_height;
-  margin: 15mm 10mm 15mm 10mm;
-}
+```javascript
+{
+  type: 'doughnut',
+  data: {
+    datasets: [{
+      data: [10, 20, 30],
+      backgroundColor:["#db7575", "#dbc575", "#75b0db"]
+    }],
+    labels: ['Ms Word', 'Google Docs', 'ReLaXed']
+  },
+  options: {
+    width:350,
+    height:350,
+    devicePixelRatio: 3,
+    legend: {
+      position: 'bottom'
+    }
+  }
+};
 ```
 
-### Page Footer and Header
-
-**Warning:** This gives the syntax for version >0.1.4.
-
-ReLaXed lets you define page headers and footers as follows:
-
-```pug
-h1 My document
-p some paragraph
-
-template#page-header
-  p I appear at the top of the page
-
-template#page-footer
-  p I appear at the bottom of the page
-```
-
-For faster rendering, keep these templates at the very end of your document.
-
+Every time this file is changed, the interactive ReLaXed instance will convert it into a ``doughnut.png`` image. Note that the ``devicePixelRatio`` option is what controls the image resolution. The bigger, the higher resolution your image will be.
