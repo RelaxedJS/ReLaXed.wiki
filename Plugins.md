@@ -81,3 +81,63 @@ p Say my name ! #{name} // will print "Heisenberg"
 ```
 
 the next section explains every possible actions offered by plugins.
+
+## Writing Plugins
+
+### Generalities
+
+A ReLaXed Plugin is a Javascript module exporting a (possibly *async*) function ``constructor(parameters) => hooks``, where the "hooks" are lists of routines that will be applied at various times of the document creation. 
+
+So the master file of your plugin will look something like this:
+
+```javascript
+exports.constructor = async function (parameters) {
+  var hooks = {
+    watchers: [...],
+    pugHeaders: [...],
+    pugFilters: [...],
+    htmlHead: [...],
+    htmlModifiers: [...],
+    pageModifiers: [...],
+    postPDF: [...]
+  }
+  return hooks
+}
+```
+
+See section *Hooks* below for a detailed description of the different kinds of hooks.
+
+### Packaging
+
+As explained in the *Using plugins* section, a plugin can be either used by , or published online with NPM. To release the plugin on NPM, the package name *must* be prefixed by ``relaxed-``, e.g. ``relaxed-pluginName``.
+
+### Examples of plugins
+
+If you need inspiration, have a look at:
+
+- The [ReLaXed built-in plugins](https://github.com/RelaxedJS/ReLaXed/tree/master/src/builtin_plugins), which are simple plugins like any other, except that they come packaged with ReLaXed.
+- The [``relaxed-svg``](https://github.com/RelaxedJS/relaxed-svg) plugin.
+
+This section describes in detail all the possible hooks.
+
+### Hooks
+
+#### watchers
+
+#### pugHeaders 
+
+#### pugFilters
+
+#### htmlHead
+
+#### htmlModifiers
+
+#### pageModifiers
+
+#### postPDF
+
+**Summary of all hooks during PDF creation:**
+
+<p align='center'>
+  <img src='https://github.com/RelaxedJS/ReLaXed/raw/master/docs/plugin_hooks.png' />
+</p>
