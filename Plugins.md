@@ -172,7 +172,7 @@ Pug headers are strings of Pug code that will be added at the top of your master
 
 A typical plugin providing headers could look like this (we assume there is a ``my_mixins.pug`` document in the plugin's directory):
 
-```
+```javascript
 const fs = require('fs')
 const path = require('path')
 
@@ -224,7 +224,7 @@ ___
 
 HTML elements to be added to the ``head`` section of the HTML page that will be rendered. This can be useful to add metadata, styles, javascript scripts to the page. for instance
 
-```
+```javascript
 htmlHead: [
   '<link rel="stylesheet" href="https://cdn.jsdelivr.net/katex.min.css"/>',
   '<script src="./myscript.js"/>',
@@ -233,7 +233,7 @@ htmlHead: [
 
 ___
 
-#### htmlModifiers
+### htmlModifiers
 
 Functions (synchronous or asynchronous) which will modify the final HTML, just before it is sent to Chromium:
 they will be executed in the order given.
@@ -250,10 +250,12 @@ ___
 
 ### pageModifiers
 
+to be written
 ___
 
 ### postPDF
 
+to be written
 ___
 
 ### Summary of all hooks during PDF creation:
