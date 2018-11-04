@@ -23,7 +23,7 @@ include:markdown-it my_source.md
 
 ### Equations
 
-This requires to activate the ``mathjax`` module, i.e. to have ``config.yaml`` file at your project root with content:
+This requires to activate the ``mathjax`` module, i.e. to have ``config.yml`` file at your project root with content:
 
 ```
 plugins:
