@@ -96,7 +96,7 @@ exports.constructor = async function (parameters) {
     watchers: [...],
     pugHeaders: [...],
     pugFilters: [...],
-    htmlHead: [...],
+    headElements: [...],
     htmlModifiers: [...],
     pageModifiers: [...],
     postPDF: [...]
@@ -220,12 +220,12 @@ Two important remarks:
 
 ___
 
-### htmlHead
+### headElements
 
 HTML elements to be added to the ``head`` section of the HTML page that will be rendered. This can be useful to add metadata, styles, javascript scripts to the page. for instance
 
 ```javascript
-htmlHead: [
+headElements: [
   '<link rel="stylesheet" href="https://cdn.jsdelivr.net/katex.min.css"/>',
   '<script src="./myscript.js"/>',
 ]
