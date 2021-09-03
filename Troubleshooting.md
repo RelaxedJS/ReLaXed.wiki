@@ -2,7 +2,13 @@ Is ReLaXed failing you ? Very sorry. If none of the below works for you, please 
 
 ## The installation fails
 
-One possible cause for ``npm i -g relaxedjs`` to fail is writing rights in some folders. A simple fix is to install ReLaXed locally in the folder of your choice. Go to this folder and type in a terminal:
+One possible cause for ``npm i -g relaxedjs`` to fail is writing rights in some folders. A simple fix is
+
+```
+sudo npm i -g relaxedjs --unsafe-perm=true
+```
+
+If that didn't work you can also install ReLaXed locally in the folder of your choice. Go to this folder and type in a terminal:
 
 ```
 git clone https://github.com/RelaxedJS/ReLaXed.git .
@@ -10,7 +16,7 @@ npm install
 sudo npm link --unsafe-perm=true
 ```
 
-This will provides your system with the relaxed command.
+This will provides your system with the `relaxed` command.
 
 
 ## The installation worked, but launching ReLaXed fails
